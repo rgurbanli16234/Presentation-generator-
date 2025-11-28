@@ -1,0 +1,40 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific
+presentations_storage/
+*.pptx
+!format_new.pptx
+*.pdf
+*.png
+generated_*.pptx
+generated_*.pdf
+slide_image_*.png
+presentation_*.pptx
+presentation_*.pdf
+
+# Streamlit
+.streamlit/secrets.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
