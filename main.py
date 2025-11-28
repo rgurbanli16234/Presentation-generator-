@@ -9,7 +9,7 @@ if sys.platform.startswith('win'):
         pass
 import tempfile
 from docx import Document
-import pdfplumber
+from PyPDF2 import PdfReader
 import os
 from utils.slide  import parse_gpt_response
 from utils.slide import generate_pptx
@@ -18,26 +18,26 @@ from utils.prompt import get_presentation
 def read_pdf(file_path):
     text = ''
     try:
-        with pdfplumber.open(file_path) as pdf:
-            total_pages = len(pdf.pages)
-            print(f"Processing PDF with {total_pages} pages...")
-            
-            for page_num, page in enumerate(pdf.pages, 1):
-                try:
-                    page_text = page.extract_text()
-                    if page_text and page_text.strip():
-                        text += page_text.strip() + '\n'
-                    else:
-                        print(f"Warning: Page {page_num} has no extractable text (might contain only images)")
-                except Exception as e:
-                    print(f"Warning: Failed to extract text from page {page_num}: {e}")
-                    continue
-            
-            if not text.strip():
-                raise ValueError("No text could be extracted from the PDF. The PDF might contain only images or be corrupted.")
-            
-            print(f"Successfully extracted {len(text)} characters from PDF")
-            return text.strip()
+        reader = PdfReader(file_path)
+        total_pages = len(reader.pages)
+        print(f"Processing PDF with {total_pages} pages...")
+        
+        for page_num, page in enumerate(reader.pages, 1):
+            try:
+                page_text = page.extract_text()
+                if page_text and page_text.strip():
+                    text += page_text.strip() + '\n'
+                else:
+                    print(f"Warning: Page {page_num} has no extractable text")
+            except Exception as e:
+                print(f"Warning: Failed to extract text from page {page_num}: {e}")
+                continue
+        
+        if not text.strip():
+            raise ValueError("No text could be extracted from the PDF. The PDF might contain only images or be corrupted.")
+        
+        print(f"Successfully extracted {len(text)} characters from PDF")
+        return text.strip()
     except Exception as e:
         raise ValueError(f"Error reading PDF file: {str(e)}")
 
